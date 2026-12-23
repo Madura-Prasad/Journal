@@ -2,7 +2,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),crypto=require(
 const ROOT=__dirname,PUBLIC=path.join(ROOT,'public'),DATA=path.join(ROOT,'data'),UPLOAD=path.join(ROOT,'uploads');
 for(const p of [DATA,UPLOAD])fs.mkdirSync(p,{recursive:true});
 function env(){try{for(const l of fs.readFileSync(path.join(ROOT,'.env'),'utf8').split(/\r?\n/)){let m=l.match(/^\s*([\w]+)\s*=\s*(.*)\s*$/);if(m&&!process.env[m[1]])process.env[m[1]]=m[2].replace(/^['"]|['"]$/g,'')}}catch{}}
-env(); const USER=process.env.APP_USERNAME||'admin',PASS=process.env.APP_PASSWORD||'change-this-password';
+env(); const USER=process.env.APP_USERNAME||'madura',PASS=process.env.APP_PASSWORD||'1252526';
 const files={accounts:path.join(DATA,'accounts.json'),trades:path.join(DATA,'trades.json')};
 function read(k){try{return JSON.parse(fs.readFileSync(files[k],'utf8'))}catch{return []}}function write(k,v){fs.writeFileSync(files[k],JSON.stringify(v,null,2))}
 // Keep JSON records in a predictable, explicit schema and migrate older string account references.
