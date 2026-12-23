@@ -7,7 +7,7 @@ A local trading journal built with HTML, CSS, vanilla JavaScript, Node.js and JS
 2. Copy `.env.example` to `.env`.
 3. Set `APP_USERNAME` and `APP_PASSWORD` in `.env`.
 4. Run `npm start` in this folder.
-5. Open http://localhost:3000.
+5. Open https://pipvaultt.netlify.app:3000.
 
 ## Features
 - Login protected by credentials configured in `.env`.

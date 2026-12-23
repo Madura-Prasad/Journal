@@ -13,7 +13,7 @@ function read(k){try{return JSON.parse(fs.readFileSync(files[k],'utf8'))}catch{r
 })();
 let sessions=new Set(); const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
 function send(res,s,o){res.writeHead(s,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(o))}function body(req){return new Promise((ok,no)=>{let a=[];req.on('data',c=>a.push(c));req.on('end',()=>{try{ok(JSON.parse(Buffer.concat(a).toString()||'{}'))}catch(e){no(e)}})})}function sid(req){return (req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('tj_session='))?.slice(11)}
-const server=http.createServer(async(req,res)=>{let u=new URL(req.url,'http://localhost'),p=decodeURIComponent(u.pathname);try{
+const server=http.createServer(async(req,res)=>{let u=new URL(req.url,'https://pipvaultt.netlify.app'),p=decodeURIComponent(u.pathname);try{
 if(p==='/api/login'&&req.method==='POST'){let b=await body(req);if(b.username!==USER||b.password!==PASS)return send(res,401,{error:'Invalid username or password'});let token=crypto.randomBytes(32).toString('hex');sessions.add(token);res.writeHead(200,{'Content-Type':'application/json','Set-Cookie':`tj_session=${token}; HttpOnly; SameSite=Strict; Path=/`});return res.end('{"ok":true}')}
 if(p==='/api/logout'&&req.method==='POST'){sessions.delete(sid(req));res.writeHead(200,{'Set-Cookie':'tj_session=; Max-Age=0; HttpOnly; SameSite=Strict; Path=/','Content-Type':'application/json'});return res.end('{"ok":true}')}
 if(p.startsWith('/api/')){if(!sessions.has(sid(req)))return send(res,401,{error:'Please log in'});let accounts=read('accounts'),trades=read('trades');
@@ -28,4 +28,4 @@ return send(res,404,{error:'Not found'})}
 if(p.startsWith('/uploads/')){let f=path.join(UPLOAD,path.basename(p));return fs.readFile(f,(e,b)=>{if(e){res.writeHead(404);return res.end()}res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});res.end(b)})}
 let f=path.join(PUBLIC,p==='/'?'index.html':p);if(!f.startsWith(PUBLIC))return send(res,403,{error:'Forbidden'});fs.readFile(f,(e,b)=>{if(e){res.writeHead(404);return res.end('Not found')}res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});res.end(b)})
 }catch(e){send(res,500,{error:e.message})}});
-const port=process.env.PORT||3000;server.listen(port,()=>console.log(`Trading Journal: http://localhost:${port}`));
+const port=process.env.PORT||3000;server.listen(port,()=>console.log(`Trading Journal: https://pipvaultt.netlify.app:${port}`));
