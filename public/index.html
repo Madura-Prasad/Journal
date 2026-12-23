@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TradeLog Journal</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="loginScreen" class="login-screen">
+      <form id="loginForm" class="login-card">
+        <div class="brand">◈ TRADELOG</div>
+        <p class="eyebrow">PRIVATE TRADING WORKSPACE</p>
+        <h1>Welcome back</h1>
+        <label
+          >Username<input
+            id="loginUser"
+            autocomplete="username"
+            required /></label
+        ><label
+          >Password<input
+            id="loginPass"
+            type="password"
+            autocomplete="current-password"
+            required
+        /></label>
+        <p id="loginError" class="error"></p>
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+    </div>
+    <div id="app" class="hidden">
+      <aside class="sidebar">
+        <div class="brand">◈ <span>TRADELOG</span></div>
+        <nav>
+          <button class="nav active" data-page="dashboard">▦ Dashboard</button
+          ><button class="nav" data-page="accounts">▣ Accounts</button>
+        </nav>
+        <div class="side-note">
+          PRIVATE TRADING WORKSPACE<br /><small>JSON FILE STORAGE</small>
+        </div>
+        <button id="logout" class="ghost logout">↪ Sign out</button>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <div class="eyebrow">
+              TRADING JOURNAL / <span id="crumb">OVERVIEW</span>
+            </div>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <div class="header-actions">
+            <button
+              class="theme-toggle"
+              id="themeToggle"
+              type="button"
+              aria-label="Switch color theme"
+            >
+              ☀ Light mode</button
+            ><button class="primary" id="addTradeTop">＋ Add Trade</button>
+          </div>
+        </header>
+        <section id="dashboard" class="page">
+          <div class="section-title">
+            <div>
+              <h2>Your Trading Accounts</h2>
+              <p>Performance overview across all accounts</p>
+            </div>
+            <span id="accountCount" class="muted"></span>
+          </div>
+          <div id="accountCards" class="account-grid dashboard-grid"></div>
+        </section>
+        <section id="accounts" class="page hidden">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Manage Accounts</h2>
+                <p>Create and manage separate trading accounts</p>
+              </div>
+              <button class="primary" id="addAccount">＋ Add Account</button>
+            </div>
+            <div id="accountList" class="account-grid"></div>
+          </div>
+        </section>
+        <section id="analytics" class="page hidden">
+          <div class="analytics-top">
+            <button class="ghost small" id="backDashboard">
+              ← Back to Dashboard
+            </button>
+            <div class="analytics-heading">
+              <div>
+                <h2>▥ Account Performance Analytics</h2>
+                <p id="analyticsAccountLabel"></p>
+              </div>
+              <div class="account-lock">
+                <span>ACCOUNT</span
+                ><select id="analyticsAccount" disabled></select>
+              </div>
+              <button class="primary" id="addJournal">
+                ＋ Add New Journal
+              </button>
+            </div>
+          </div>
+          <div class="section-title compact">
+            <h3>♧ Phase Performance Summary</h3>
+          </div>
+          <div id="phaseCards" class="phase-grid"></div>
+          <div class="section-title compact">
+            <h3>▦ Monthly Performance</h3>
+          </div>
+          <div id="monthlyCards" class="monthly-grid"></div>
+          <div class="panel calendar-panel">
+
+    <div class="panel-head calendar-head">
+    <div>
+        <h2 id="monthTitle">Trade Calendar</h2>
+        <p>Select a date to inspect its trades</p>
+    </div>
+
+    <div class="calendar-right">
+        <div class="calendar-controls">
+            <button class="ghost" id="prevMonth">‹ Previous</button>
+            <button class="ghost" id="nextMonth">Next ›</button>
+        </div>
+
+        <div class="monthly-net-summary" style="margin-top: 15px;">
+            <div>
+                <small>MONTHLY NET PROFIT / LOSS</small>
+                <h2 id="monthlyNetPnl">$0.00</h2>
+            </div>
+
+            <div class="monthly-net-info">
+                <span id="monthlyTradeCount">0 Trades</span>
+                <span id="monthlyWinLoss">0 Wins / 0 Losses</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="calendar-grid" id="calendarGrid"></div>
+
+
+    <div class="calendar-grid" id="calendarGrid"></div>
+
+
+</div>
+          <div class="section-title compact">
+            <h3>♧ Performance Analytics</h3>
+          </div>
+          <div class="chart-grid">
+            <div class="panel">
+              <h3>◉ Win Rate Distribution</h3>
+              <div id="winDonut" class="donut-wrap"></div>
+            </div>
+            <div class="panel">
+              <h3>⌁ Equity Curve</h3>
+              <div id="equityChart" class="chart-box"></div>
+            </div>
+            <div class="panel">
+              <h3>▥ Pair Performance</h3>
+              <div id="pairChart" class="chart-box"></div>
+            </div>
+            <div class="panel">
+              <h3>◷ Session Performance</h3>
+              <div id="sessionChart" class="chart-box"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Account Trades</h2>
+                <p>Trade records for this account only</p>
+              </div>
+              <button class="ghost" id="showAllTrades">View All Trades</button>
+            </div>
+            <div id="accountTradeTable"></div>
+          </div>
+        </section>
+        <section id="trades" class="page hidden">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Account Trades</h2>
+                <p id="tradesAccountCaption"></p>
+              </div>
+              <input id="tradeSearch" placeholder="Search pair or date…" />
+            </div>
+            <div id="tradeTable"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog id="tradeDialog">
+      <form id="tradeForm">
+        <div class="dialog-head">
+          <div>
+            <div class="eyebrow">JOURNAL ENTRY</div>
+            <h2 id="tradeDialogTitle">Add Trade</h2>
+          </div>
+          <button type="button" class="close" data-close>×</button>
+        </div>
+        <input type="hidden" id="tradeIndex" />
+        <div class="form-grid">
+          <label>Account<select id="fAccount" required></select></label
+          ><label>Date<input id="fDay" type="date" required /></label
+          ><label
+            >Pair / Symbol<select id="fPair" required>
+              <option value="">Select pair</option>
+              <option>EUR/USD</option>
+              <option>GBP/USD</option>
+              <option>XAU/USD</option>
+              <option>BTC/USD</option>
+            </select></label
+          ><label
+            >Direction<select id="fBias">
+              <option>Buy</option>
+              <option>Sell</option>
+            </select></label
+          ><label
+            >Session<select id="fSession">
+              <option>Asia</option>
+              <option>London</option>
+              <option>NY</option>
+            </select></label
+          ><label
+            >Phase<select id="fPhase">
+              <option>Phase 1</option>
+              <option>Phase 2</option>
+              <option>Funded</option>
+            </select></label
+          ><label
+            >Result<select id="fPnl">
+              <option>Win</option>
+              <option>Lose</option>
+              <option>BE</option>
+            </select></label
+          ><label>R Multiple<input id="fRR" type="number" step="0.01" /></label
+          ><label
+            >Profit / Loss ($)<input
+              id="fAmount"
+              type="number"
+              step="0.01" /></label
+          ><label class="wide"
+            >Trade remark<textarea
+              id="fRemark"
+              rows="3"
+              placeholder="Add notes about this trade..."
+            ></textarea></label
+          ><label class="wide"
+            >Trade chart image URL<input
+              id="fImage"
+              type="url"
+              placeholder="https://example.com/trade-chart.png" /><small
+              >Paste a direct image URL. The preview is fetched
+              automatically.</small
+            ><img
+              id="imagePreview"
+              class="image-preview hidden"
+              alt="Trade chart preview" /><span
+              id="imageStatus"
+              class="muted"
+            ></span
+          ></label>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="ghost" data-close>Cancel</button
+          ><button class="primary" type="submit">Save Trade</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="accountDialog">
+      <form id="accountForm">
+        <div class="dialog-head">
+          <div>
+            <div class="eyebrow">ACCOUNT MANAGEMENT</div>
+            <h2>Add Account</h2>
+          </div>
+          <button type="button" class="close" data-close>×</button>
+        </div>
+        <label
+          >Account name<input
+            id="aName"
+            required
+            placeholder="My Prop Firm Account" /></label
+        ><label
+          >Starting balance ($)<input
+            id="aBalance"
+            type="number"
+            step="0.01"
+            required
+            placeholder="5000"
+        /></label>
+        <div class="dialog-actions">
+          <button type="button" class="ghost" data-close>Cancel</button
+          ><button class="primary">Create Account</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="detailDialog">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">TRADE DETAILS</div>
+          <h2 id="detailTitle">Trade</h2>
+        </div>
+        <button class="close" data-close>×</button>
+      </div>
+      <div id="detailContent"></div>
+    </dialog>
+    <dialog id="dayDialog">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">CALENDAR DAY</div>
+          <h2 id="dayTitle">Trades</h2>
+        </div>
+        <button class="close" data-close>×</button>
+      </div>
+      <div id="dayContent"></div>
+    </dialog>
+    <script src="/app.js"></script>
+  </body>
+</html>

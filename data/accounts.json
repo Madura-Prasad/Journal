@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "account_name": "5ers",
+    "starting_balance": 2500,
+    "created_at": "2026-01-11 14:59:51"
+  },
+  {
+    "id": 7,
+    "account_name": "Funding Pips",
+    "starting_balance": 25000,
+    "created_at": "2026-03-10 17:01:48"
+  },
+  {
+    "id": 9,
+    "account_name": "5ERS",
+    "starting_balance": 5000,
+    "created_at": "2026-10-20 16:58:10"
+  },
+  {
+    "id": 11,
+    "account_name": "5ers Bootcamp 20k",
+    "starting_balance": 20000,
+    "created_at": "2026-11-20 20:46:57"
+  }
+]

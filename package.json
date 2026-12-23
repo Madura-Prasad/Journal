@@ -1,0 +1,1 @@
+{"name":"trading-journal-json","version":"1.0.0","private":true,"description":"Trading journal using HTML, CSS, JavaScript and JSON storage (no PHP or MySQL)","scripts":{"start":"node server.js"},"engines":{"node":">=18"}}
